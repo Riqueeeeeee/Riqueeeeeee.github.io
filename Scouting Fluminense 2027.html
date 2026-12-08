@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scouting Fluminense 2027 — Henrique</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            flu: {
+              green: '#00613C',
+              greenDark: '#00472C',
+              garnet: '#8A1538',
+              garnetDark: '#690E29',
+              ice: '#F7F8F7',
+              paper: '#FFFFFF',
+              border: '#E2E6E3',
+              ink: '#121915',
+              muted: '#5A665F',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F8F7;
+      color: #121915;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Formato clássico de cartinha de futebol com topo chanfrado sutil */
+    .scout-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #DCE2DE;
+      border-radius: 18px;
+      clip-path: polygon(
+        0 14px,
+        14px 0,
+        calc(100% - 14px) 0,
+        100% 14px,
+        100% calc(100% - 10px),
+        calc(100% - 10px) 100%,
+        10px 100%,
+        0 calc(100% - 10px)
+      );
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.24s ease;
+      cursor: pointer;
+    }
+
+    .scout-card-wrapper {
+      filter: drop-shadow(0 3px 10px rgba(18, 25, 21, 0.05));
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scout-card-wrapper:hover {
+      transform: translateY(-5px);
+      filter: drop-shadow(0 12px 24px rgba(0, 97, 60, 0.14));
+    }
+
+    .scout-card-wrapper:hover .scout-card {
+      border-color: #00613C;
+    }
+
+    .scout-card-wrapper.is-priority-target .scout-card {
+      border-color: #8A1538;
+    }
+
+    .scout-card-wrapper.is-priority-target:hover {
+      filter: drop-shadow(0 12px 24px rgba(138, 21, 56, 0.16));
+    }
+
+    /* Estilo nítido para imagens de bandeiras */
+    .flag-img {
+      width: 20px;
+      height: 14px;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(18, 25, 21, 0.16);
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Animação do Modal */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.96) translateY(8px);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* Ocultar barra de rolagem horizontal nos filtros mantendo scroll suave */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra superior tricolor discreta -->
+  <div class="h-1.5 w-full flex">
+    <div class="w-1/2 bg-flu-green"></div>
+    <div class="w-[6%] bg-white"></div>
+    <div class="w-[44%] bg-flu-garnet"></div>
+  </div>
+
+  <!-- Header Editorial -->
+  <header class="bg-white border-b border-flu-border sticky top-0 z-30 backdrop-blur-md bg-white/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <!-- Monograma Editorial FFC -->
+          <div class="w-11 h-11 rounded-xl bg-flu-green flex items-center justify-center text-white font-extrabold text-sm tracking-tighter shrink-0 border-2 border-flu-garnet shadow-sm">
+            FFC
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-flu-ink">
+                Scouting Fluminense • 2027
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-flu-green/10 text-flu-green">
+                Janela 2027
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-flu-muted font-medium">
+              Mercado • 20 alvos acessíveis
+            </p>
+          </div>
+        </div>
+
+        <!-- Busca & Filtro de Favoritos -->
+        <div class="flex items-center gap-2.5 w-full md:w-auto">
+          <div class="relative flex-1 md:w-64">
+            <svg class="w-4 h-4 text-flu-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Buscar jogador, clube ou país..."
+              class="w-full pl-9 pr-3 py-2 text-sm bg-flu-ice border border-flu-border rounded-xl text-flu-ink placeholder:text-flu-muted focus:outline-none focus:border-flu-green focus:bg-white transition-colors"
+            />
+          </div>
+          <button
+            id="toggleFavoritesBtn"
+            type="button"
+            title="Filtrar Alvos Prioritários salvos"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-flu-border bg-white text-flu-ink hover:border-flu-garnet transition-colors shrink-0"
+          >
+            <svg id="favFilterIcon" class="w-4 h-4 text-flu-garnet" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+            <span class="hidden sm:inline">Alvos</span>
+            <span id="favCountBadge" class="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-flu-ice text-flu-muted">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Navegação / Filtro por Setor -->
+      <nav aria-label="Filtros por setor" class="mt-4 pt-3 border-t border-flu-border/70 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button data-sector="all" class="sector-pill active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-flu-green text-white shadow-sm">
+          Todos (20)
+        </button>
+        <button data-sector="pontas" class="sector-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-flu-ice text-flu-muted hover:text-flu-ink hover:bg-gray-200/70">
+          1. Pontas (6)
+        </button>
+        <button data-sector="centroavantes" class="sector-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-flu-ice text-flu-muted hover:text-flu-ink hover:bg-gray-200/70">
+          2. Centroavantes (4)
+        </button>
+        <button data-sector="volantes" class="sector-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-flu-ice text-flu-muted hover:text-flu-ink hover:bg-gray-200/70">
+          3. Volantes (4)
+        </button>
+        <button data-sector="meio" class="sector-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-flu-ice text-flu-muted hover:text-flu-ink hover:bg-gray-200/70">
+          4. Meio-Campo (2)
+        </button>
+        <button data-sector="zagueiros" class="sector-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-flu-ice text-flu-muted hover:text-flu-ink hover:bg-gray-200/70">
+          5. Zagueiros (4)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main id="sectionsContainer" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-12">
+    <!-- Renderizado dinamicamente via JS -->
+  </main>
+
+  <!-- Estado Vazio -->
+  <div id="emptyState" class="hidden max-w-md mx-auto text-center py-20 px-4">
+    <div class="w-12 h-12 rounded-2xl bg-flu-green/10 text-flu-green flex items-center justify-center mx-auto mb-3">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+    </div>
+    <h3 class="text-base font-bold text-flu-ink">Nenhum jogador encontrado</h3>
+    <p class="text-sm text-flu-muted mt-1">Tente ajustar o termo de busca ou limpar o filtro de alvos prioritários.</p>
+    <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl text-xs font-bold bg-flu-green text-white hover:bg-flu-greenDark transition-colors">
+      Limpar filtros
+    </button>
+  </div>
+
+  <!-- Rodapé Editorial -->
+  <footer class="border-t border-flu-border bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-flu-muted">
+      <span>Scouting • Fluminense Football Club (Temporada 2027)</span>
+      <span>Clique em qualquer cartinha para abrir a análise completa</span>
+    </div>
+  </footer>
+
+  <!-- Modal de Ficha Completa do Jogador -->
+  <div id="playerModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalPlayerName">
+    <div class="modal-panel bg-white w-full max-w-2xl rounded-2xl border border-flu-border shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      
+      <!-- Topo Tricolor do Modal -->
+      <div class="h-1.5 w-full flex shrink-0">
+        <div class="w-1/2 bg-flu-green"></div>
+        <div class="w-[6%] bg-white"></div>
+        <div class="w-[44%] bg-flu-garnet"></div>
+      </div>
+
+      <!-- Cabeçalho do Modal -->
+      <div class="px-5 sm:px-7 pt-5 pb-4 border-b border-flu-border flex items-start justify-between gap-4 bg-flu-ice/60">
+        <div class="flex items-center gap-4">
+          <div id="modalAvatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-flu-border flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
+            <!-- Foto ou SVG Avatar -->
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span id="modalPriorityTag" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-flu-garnet/10 text-flu-garnet">
+                PRIORIDADE 01
+              </span>
+              <span id="modalPosBadge" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-flu-green text-white">
+                PE
+              </span>
+              <span id="modalRatingBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white border border-flu-border text-flu-ink">
+                Sofascore: 6.94
+              </span>
+            </div>
+            <h2 id="modalPlayerName" class="text-xl sm:text-2xl font-extrabold text-flu-ink leading-tight">
+              Nome do Jogador
+            </h2>
+            <p id="modalClubNation" class="text-xs sm:text-sm font-semibold text-flu-muted mt-1 flex items-center gap-1.5">
+              <!-- Bandeira IMG + País + Clube -->
+            </p>
+          </div>
+        </div>
+
+        <button id="closeModalBtn" type="button" aria-label="Fechar ficha" class="p-2 rounded-xl text-flu-muted hover:text-flu-ink hover:bg-gray-200/70 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Corpo Rolável do Modal -->
+      <div class="p-5 sm:p-7 overflow-y-auto space-y-5">
+        <!-- Grid de Dados Biográficos e Financeiros -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-xl bg-flu-ice border border-flu-border/80">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-flu-muted">Idade</span>
+            <span id="modalAge" class="text-sm font-extrabold text-flu-ink mt-0.5 block">27 anos</span>
+          </div>
+          <div class="p-3 rounded-xl bg-flu-ice border border-flu-border/80">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-flu-muted">Altura</span>
+            <span id="modalHeight" class="text-sm font-extrabold text-flu-ink mt-0.5 block">1,73m</span>
+          </div>
+          <div class="p-3 rounded-xl bg-flu-ice border border-flu-border/80">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-flu-muted">Pé Dominante</span>
+            <span id="modalFoot" class="text-sm font-extrabold text-flu-ink mt-0.5 block">Destro</span>
+          </div>
+          <div class="p-3 rounded-xl bg-flu-ice border border-flu-border/80">
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-flu-muted">Clube Atual</span>
+            <span id="modalClubShort" class="text-sm font-extrabold text-flu-ink mt-0.5 block truncate">Grêmio</span>
+          </div>
+        </div>
+
+        <!-- Faixa de Investimento / Contrato -->
+        <div class="p-3.5 rounded-xl bg-flu-green/[0.06] border border-flu-green/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-flu-green">Investimento / Situação Contratual</span>
+            <span id="modalValue" class="text-sm sm:text-base font-extrabold text-flu-ink">Fim de contrato (dez/2026)</span>
+          </div>
+          <span class="inline-flex items-center self-start sm:self-center px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-flu-green border border-flu-green/20">
+            Janela 2027
+          </span>
+        </div>
+
+        <!-- Números da Temporada 2026 -->
+        <div class="p-3.5 rounded-xl bg-flu-garnet/[0.05] border border-flu-garnet/20">
+          <span class="block text-[10px] font-extrabold uppercase tracking-wider text-flu-garnet mb-1">Números &amp; Estatísticas (Temporada 2026)</span>
+          <p id="modalStats" class="text-sm font-bold text-flu-ink leading-snug">
+            11 gols e 7 assistências na temporada
+          </p>
+        </div>
+
+        <!-- Perfil Técnico e Tático -->
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-flu-ink mb-1.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-flu-green"></span>
+            Perfil Técnico e Tático
+          </h3>
+          <p id="modalProfile" class="text-sm text-gray-700 leading-relaxed">
+            Descrição técnica...
+          </p>
+        </div>
+
+        <!-- Destaque Recente -->
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-flu-ink mb-1.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-flu-garnet"></span>
+            Destaque Recente
+          </h3>
+          <p id="modalHighlight" class="text-sm text-gray-700 leading-relaxed">
+            Destaque recente...
+          </p>
+        </div>
+      </div>
+
+      <!-- Rodapé do Modal com Favoritar e Navegação -->
+      <div class="px-5 sm:px-7 py-3.5 border-t border-flu-border bg-flu-ice/80 flex items-center justify-between gap-3">
+        <button id="modalFavoriteBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all">
+          <svg id="modalStarIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+          </svg>
+          <span id="modalFavText">Marcar Alvo Prioritário</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="prevPlayerBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-white border border-flu-border text-flu-ink hover:border-flu-green transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            Anterior
+          </button>
+          <button id="nextPlayerBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-white border border-flu-border text-flu-ink hover:border-flu-green transition-colors">
+            Próximo
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DOS SETORES E JOGADORES (20 ALVOS)
+    // =========================================================================
+    // COMO ADICIONAR AS FOTOS DOS JOGADORES:
+    // 1) Crie uma pasta chamada "fotos" na mesma pasta deste arquivo index.html
+    //    e salve a imagem do jogador (ex.: ./fotos/amuzu.jpg) OU use um link direto (URL).
+    // 2) Cole o caminho ou URL dentro do campo `photo: ''` de cada jogador abaixo.
+    //    Exemplo: photo: './fotos/amuzu.jpg' ou photo: 'https://site.com/amuzu.png'
+    // 3) Se deixar vazio ('') ou se a imagem falhar, o monograma com iniciais aparece automaticamente.
+    // =========================================================================
+
+    const SECTOR_META = [
+      {
+        id: 'pontas',
+        priority: 'PRIORIDADE 01',
+        title: 'Pontas',
+        subtitle: 'Velocidade, 1x1 agressivo, ataque ao espaço e poder de decisão para recompor os lados do ataque.'
+      },
+      {
+        id: 'centroavantes',
+        priority: 'PRIORIDADE 02',
+        title: 'Centroavantes',
+        subtitle: 'Mobilidade, associação fora da área, pressão pós-perda e regularidade na finalização.'
+      },
+      {
+        id: 'volantes',
+        priority: 'PRIORIDADE 03',
+        title: 'Volantes',
+        subtitle: 'Proteção à linha defensiva, saída limpa e rotação física imediata para Martinelli e Hércules.'
+      },
+      {
+        id: 'meio',
+        priority: 'PRIORIDADE 04',
+        title: 'Meio-Campo (Criação)',
+        subtitle: 'Oportunidades acessíveis para cadência, bola parada e chegada na área sem comprometer o teto salarial.'
+      },
+      {
+        id: 'zagueiros',
+        priority: 'PRIORIDADE 05',
+        title: 'Zagueiros',
+        subtitle: 'Oportunidades pontuais de mercado ou composição de elenco com liderança, jogo aéreo e saída limpa.'
+      }
+    ];
+
+    const PLAYERS = [
+      // =====================================================================
+      // 1. PONTAS (6 jogadores)
+      // =====================================================================
+      {
+        id: 1,
+        sectorId: 'pontas',
+        name: 'Francis Amuzu',
+        pos: 'PE',
+        club: 'Grêmio',
+        nation: 'Bélgica / Gana',
+        flagCode: 'be', // Código ISO minúsculo para flagcdn.com (be = Bélgica, gh = Gana)
+        photo: './img/amuzu.jpg', // <-- Cole aqui o caminho local (ex: './fotos/amuzu.jpg') ou URL da foto
+        age: '27 anos',
+        height: '1,73m',
+        foot: 'Destro',
+        sofascore: '6.94',
+        value: 'Fim de contrato (dez/2026)',
+        stats: '11 gols e 7 assistências na temporada',
+        profile: 'Ponta de explosão curta e arranque vertical, especialista em atacar o espaço nas costas do lateral e cortar da esquerda para dentro buscando o chute colocado.',
+        highlight: 'Somou 18 participações diretas em gol em 2026 pelo Grêmio, destacando-se pelo poder de decisão em jogos grandes e transições rápidas.',
+        palette: ['#00613C', '#0D1F17']
+      },
+      {
+        id: 2,
+        sectorId: 'pontas',
+        name: 'Jáminton Campaz',
+        pos: 'PE / MEI',
+        club: 'Rosário Central',
+        nation: 'Colômbia',
+        flagCode: 'co',
+        photo: './img/campaz.jpg', // <-- Cole aqui o caminho local (ex: './fotos/campaz.jpg') ou URL da foto
+        age: '26 anos',
+        height: '1,65m',
+        foot: 'Canhoto',
+        sofascore: '7.16',
+        value: 'Fim de contrato (dez/2026)',
+        stats: '5 gols e 7 assistências em 29 jogos',
+        profile: 'Extremo técnico e associativo que flutua entre o corredor esquerdo e a entrelinha, com drible curto, cruzamento venenoso e ótimo aproveitamento em bolas paradas.',
+        highlight: 'Maior nota Sofascore entre os pontas da lista, figurando entre os líderes de grandes chances criadas e assistências esperadas (xA) da Liga Profesional Argentina 2026.',
+        palette: ['#8A1538', '#1C1014']
+      },
+      {
+        id: 3,
+        sectorId: 'pontas',
+        name: 'Jajá',
+        pos: 'PE / PD',
+        club: 'Remo',
+        nation: 'Brasil',
+        flagCode: 'br',
+        photo: './img/jaja.jpg', // <-- Cole aqui o caminho local (ex: './fotos/jaja.jpg') ou URL da foto
+        age: '28 anos',
+        height: '1,75m',
+        foot: 'Destro',
+        sofascore: '6.81',
+        value: '€ 2 mi (R$ 12 mi) ou empréstimo gratuito',
+        stats: '10 gols e 1 assistência no Brasileirão',
+        profile: 'Atacante de lado agressivo e vertical, com facilidade para atuar nas duas beiradas, atacando a diagonal sem bola e demonstrando muita frieza na definição.',
+        highlight: 'Terminou o Brasileirão 2026 como o 2º ponta com mais gols na Série A, carregando o ataque do Remo e superando quase o dobro de sua expectativa de gols (xG).',
+        palette: ['#00613C', '#15251D']
+      },
+      {
+        id: 4,
+        sectorId: 'pontas',
+        name: 'Johan Carbonero',
+        pos: 'PE',
+        club: 'Internacional',
+        nation: 'Colômbia',
+        flagCode: 'co',
+        photo: './img/carbonero.jpg', // <-- Cole aqui o caminho local (ex: './fotos/carbonero.jpg') ou URL da foto
+        age: '27 anos',
+        height: '1,75m',
+        foot: 'Destro',
+        sofascore: '6.92',
+        value: 'US$ 4 mi (R$ 22 a 23 mi)',
+        stats: '8 gols e 4 assistências no Brasileirão',
+        profile: 'Jogador de 1x1 agudo e mudança de direção rápida no corredor esquerdo, que quebra linhas no drible e finaliza com potência de fora e dentro da área.',
+        highlight: 'Foi o artilheiro do Internacional no Brasileirão 2026 e entra na janela como ativo negociável devido à necessidade financeira do clube gaúcho.',
+        palette: ['#8A1538', '#241117']
+      },
+      {
+        id: 5,
+        sectorId: 'pontas',
+        name: 'Santiago Montiel',
+        pos: 'PD / PE',
+        club: 'Independiente',
+        nation: 'Argentina',
+        flagCode: 'ar',
+        photo: './img/montiel.jpg', // <-- Cole aqui o caminho local (ex: './fotos/montiel.jpg') ou URL da foto
+        age: '26 anos',
+        height: '1,66m',
+        foot: 'Canhoto',
+        sofascore: '6.94',
+        value: 'US$ 3,5 a 4 mi (R$ 18 a 23 mi)',
+        stats: '5 gols e 5 assistências em 32 jogos',
+        profile: 'Extremo canhoto intenso de muita entrega sem bola (recomposição e pressão alta), drible em velocidade e forte criação de oportunidades pelo lado direito.',
+        highlight: 'Liderou a criação ofensiva do Independiente no Clausura 2026 (39 chances criadas), despertando interesse de mercados como México e Boca Juniors.',
+        palette: ['#00613C', '#0F2419']
+      },
+      {
+        id: 6,
+        sectorId: 'pontas',
+        name: 'Cristian Pavón',
+        pos: 'PD',
+        club: 'Grêmio',
+        nation: 'Argentina',
+        flagCode: 'ar',
+        photo: './img/pavon.jpg', // <-- Cole aqui o caminho local (ex: './fotos/pavon.jpg') ou URL da foto
+        age: '30 anos',
+        height: '1,74m',
+        foot: 'Destro',
+        sofascore: '7.13',
+        value: 'Fim de contrato (dez/2026)',
+        stats: '5 gols e 6 assistências em 46 jogos',
+        profile: 'Ponta de amplitude pura e intensidade física, especialista em ganhar a linha de fundo para cruzar e cobrar escanteios e faltas laterais com precisão.',
+        highlight: 'Líder de assistências do elenco gremista no ciclo recente e um dos principais garçons em bolas paradas da Série A 2026.',
+        palette: ['#8A1538', '#1E1115']
+      },
+
+      // =====================================================================
+      // 2. CENTROAVANTES (4 jogadores)
+      // =====================================================================
+      {
+        id: 7,
+        sectorId: 'centroavantes',
+        name: 'Salomón Rodríguez',
+        pos: 'CA',
+        club: 'Montevideo City Torque / Colo-Colo',
+        nation: 'Uruguai',
+        flagCode: 'uy',
+        photo: './img/salomon.jpg', // <-- Cole aqui o caminho local (ex: './fotos/salomon.jpg') ou URL da foto
+        age: '26 anos',
+        height: '1,86m',
+        foot: 'Canhoto',
+        sofascore: '7.09',
+        value: 'US$ 2 mi (R$ 11,5 mi)',
+        stats: '21 gols e 4 assistências em 44 jogos — Artilheiro da Sul-Americana',
+        profile: 'Centroavante canhoto de passada larga e muita mobilidade, que combina imposição física para disputar com zagueiros e explosão para atacar as costas da linha defensiva.',
+        highlight: 'Artilheiro da Copa Sul-Americana 2026 (7 gols com altíssima taxa de conversão) e goleador no Campeonato Uruguaio, somando 25 participações diretas em gol no ano.',
+        palette: ['#00613C', '#0B1E15']
+      },
+      {
+        id: 8,
+        sectorId: 'centroavantes',
+        name: 'Daniel "Popín" Castro',
+        pos: 'SA / CA',
+        club: 'Deportes Limache',
+        nation: 'Chile',
+        flagCode: 'cl',
+        photo: './img/popin.jpg', // <-- Cole aqui o caminho local (ex: './fotos/popin.jpg') ou URL da foto
+        age: '32 anos',
+        height: '1,69m',
+        foot: 'Destro',
+        sofascore: '7.21',
+        value: 'Fim de contrato (dez/2026)',
+        stats: '20 gols e 7 assistências em 41 jogos',
+        profile: 'Segundo atacante / falso 9 baixinho de centro de gravidade baixo, extremo dinamismo, drible curto e alta capacidade associativa para tabelar e finalizar rápido.',
+        highlight: 'Maior nota Sofascore entre os centroavantes da lista, terminando no pódio da artilharia da Liga Chilena 2026 com 27 participações diretas em gol na temporada.',
+        palette: ['#8A1538', '#221016']
+      },
+      {
+        id: 9,
+        sectorId: 'centroavantes',
+        name: 'Ronaldo Martínez',
+        pos: 'CA',
+        club: 'Vélez Sarsfield / Talleres',
+        nation: 'Paraguai',
+        flagCode: 'py',
+        photo: './img/martinez.jpg', // <-- Cole aqui o caminho local (ex: './fotos/ronaldo_martinez.jpg') ou URL da foto
+        age: '30 anos',
+        height: '1,78m',
+        foot: 'Ambidestro',
+        sofascore: '6.89 (Vélez: 7.36)',
+        value: 'US$ 2,32 mi (R$ 13,5 mi)',
+        stats: '15 gols e 4 assistências em 36 jogos (Vélez: 11G e 2A em 12 jogos)',
+        profile: 'Atacante incansável na pressão sobre os zagueiros, ambidestro para finalizar de qualquer ângulo e muito agressivo nas diagonais curtas dentro da área.',
+        highlight: 'Viveu um segundo semestre avassalador no Vélez (média próxima a 1 gol por partida e nota 7.36), tornando-se um dos atacantes mais letais do futebol argentino no fim de 2026.',
+        palette: ['#00613C', '#13241B']
+      },
+      {
+        id: 10,
+        sectorId: 'centroavantes',
+        name: 'Junior Marabel',
+        pos: 'CA',
+        club: 'Sarmiento',
+        nation: 'Paraguai',
+        flagCode: 'py',
+        photo: './img/marabel.jpg', // <-- Cole aqui o caminho local (ex: './fotos/marabel.jpg') ou URL da foto
+        age: '28 anos',
+        height: '1,83m',
+        foot: 'Destro',
+        sofascore: '6.70',
+        value: 'US$ 1,5 mi (R$ 8,7 mi)',
+        stats: '14 gols e 5 assistências em 34 jogos',
+        profile: 'Centroavante de referência móvel, forte no jogo de corpo para fazer o pivô curto fora da área e abrir corredores para os pontas atacarem o espaço.',
+        highlight: 'Participou diretamente de 44% de todos os gols do Sarmiento na temporada 2026, carregando o setor ofensivo da equipe com regularidade física e faro de gol.',
+        palette: ['#8A1538', '#1B0E12']
+      },
+
+      // =====================================================================
+      // 3. VOLANTES (4 jogadores)
+      // =====================================================================
+      {
+        id: 11,
+        sectorId: 'volantes',
+        name: 'Ignacio "Nacho" Miramón',
+        pos: 'VOL',
+        club: 'Gimnasia La Plata / Lille',
+        nation: 'Argentina',
+        flagCode: 'ar',
+        photo: './img/miramon.jpg', // <-- Cole aqui o caminho local (ex: './fotos/miramon.jpg') ou URL da foto
+        age: '23 anos',
+        height: '1,79m',
+        foot: 'Destro',
+        sofascore: '7.10',
+        value: 'Empréstimo acaba dez/26 ou US$ 4 mi',
+        stats: '169 contribuições defensivas em 32 jogos',
+        profile: 'Primeiro volante moderno de alta intensidade na pressão pós-perda, muito ágil nos giros curtos e com passe vertical limpo para quebrar a primeira linha adversária.',
+        highlight: 'Titular absoluto na elite argentina em 2026; como o Gimnasia não tem caixa para exercer a compra junto ao Lille, surge como oportunidade limpa de empréstimo por 1 ano.',
+        palette: ['#00613C', '#0D1F17']
+      },
+      {
+        id: 12,
+        sectorId: 'volantes',
+        name: 'Leonel Picco',
+        pos: 'VOL',
+        club: 'Remo',
+        nation: 'Argentina',
+        flagCode: 'ar',
+        photo: './img/picco.jpg', // <-- Cole aqui o caminho local (ex: './fotos/picco.jpg') ou URL da foto
+        age: '28 anos',
+        height: '1,88m',
+        foot: 'Destro',
+        sofascore: '6.84',
+        value: 'US$ 1,5 a 1,8 mi (R$ 8 a 9,5 mi)',
+        stats: '138 contribuições defensivas em 41 jogos',
+        profile: 'Volante de contenção de grande envergadura física, forte nos duelos aéreos no meio-campo, cobertura de espaço e proteção à frente da zaga.',
+        highlight: 'Maior contratação da história do Remo no início de 2026 e peça regular na Série A; o rebaixamento do clube paraense facilita negociação para aliviar a folha.',
+        palette: ['#8A1538', '#1E1115']
+      },
+      {
+        id: 13,
+        sectorId: 'volantes',
+        name: 'Fausto Vera',
+        pos: 'VOL',
+        club: 'Atlético-MG',
+        nation: 'Argentina',
+        flagCode: 'ar',
+        photo: './img/fausto.jpg', // <-- Cole aqui o caminho local (ex: './fotos/fausto_vera.jpg') ou URL da foto
+        age: '26 anos',
+        height: '1,81m',
+        foot: 'Destro',
+        sofascore: '6.95',
+        value: 'Empréstimo disponível',
+        stats: '119 contribuições defensivas em 27 jogos',
+        profile: 'Volante organizador de ritmo, muito preciso no passe curto/médio e na temporização defensiva, com características semelhantes às de Martinelli.',
+        highlight: 'Disputou a temporada 2026 emprestado ao River Plate (34 jogos totais no ano); como o clube argentino não exerceu a compra e o vínculo com o Galo vai até dez/2027, está aberto a repasse.',
+        palette: ['#00613C', '#15251D']
+      },
+      {
+        id: 14,
+        sectorId: 'volantes',
+        name: 'Raí Silva',
+        pos: 'VOL / MC',
+        club: 'Juventude',
+        nation: 'Brasil',
+        flagCode: 'br',
+        photo: './img/rai.jpg', // <-- Cole aqui o caminho local (ex: './fotos/rai_silva.jpg') ou URL da foto
+        age: '24 anos',
+        height: '1,71m',
+        foot: 'Destro',
+        sofascore: '7.41',
+        value: 'R$ 6 a 10 milhões',
+        stats: '10 gols e 6 assistências — Seleção da Série B',
+        profile: 'Volante box-to-box extremamente dinâmico e polivalente (atua como 2º volante ou meia-direito), com forte chegada à área, condução curta e pisada ofensiva.',
+        highlight: 'Maior nota Sofascore de toda a lista e eleito para a Seleção da Série B 2026, sendo o motor ofensivo do acesso do Juventude com 16 participações diretas em gol.',
+        palette: ['#8A1538', '#221016']
+      },
+
+      // =====================================================================
+      // 4. MEIO-CAMPO (2 jogadores)
+      // =====================================================================
+      {
+        id: 15,
+        sectorId: 'meio',
+        name: 'Gabriel Boschilia',
+        pos: 'MEI',
+        club: 'Operário-PR',
+        nation: 'Brasil',
+        flagCode: 'br',
+        photo: './img/boschillia.jpg', // <-- Cole aqui o caminho local (ex: './fotos/boschilia.jpg') ou URL da foto
+        age: '30 anos',
+        height: '1,74m',
+        foot: 'Canhoto',
+        sofascore: '7.32',
+        value: '€ 1,5 a 1,9 mi (R$ 9,2 a 11,7 mi)',
+        stats: '16 gols e 5 assistências em 45 jogos',
+        profile: 'Meia-atacante finalizador de canhota calibrada, especialista em bolas paradas (faltas e escanteios) e infiltração na entrada da área para finalizar de média distância.',
+        highlight: 'Capitão e camisa 10 do Operário, fechou o segundo ano consecutivo com altíssima produção ofensiva (13 gols na Série B 2026, superando em muito seu xG) e plena regularidade física.',
+        palette: ['#00613C', '#0F2419']
+      },
+      {
+        id: 16,
+        sectorId: 'meio',
+        name: 'Josué',
+        pos: 'MEI',
+        club: 'Coritiba',
+        nation: 'Portugal',
+        flagCode: 'pt',
+        photo: './img/josue.jpg', // <-- Cole aqui o caminho local (ex: './fotos/josue.jpg') ou URL da foto
+        age: '36 anos',
+        height: '1,74m',
+        foot: 'Canhoto',
+        sofascore: '7.24',
+        value: 'Fim de contrato (dez/2026)',
+        stats: '3 gols e 16 assistências em 45 jogos — Líder de assistências da Série A',
+        profile: 'Camisa 10 clássico de cadência, visão de passe em profundidade e excelência na bola parada, ditando o ritmo no terço final.',
+        highlight: 'Líder de assistências do Brasileirão 2026 (12 passes para gol na Série A, 16 no ano), comandando a campanha que levou o Coritiba à Copa Sul-Americana.',
+        palette: ['#8A1538', '#1C1014']
+      },
+
+      // =====================================================================
+      // 5. ZAGUEIROS (4 jogadores)
+      // =====================================================================
+      {
+        id: 17,
+        sectorId: 'zagueiros',
+        name: 'Nino',
+        pos: 'ZAG',
+        club: 'Zenit',
+        nation: 'Brasil',
+        flagCode: 'br',
+        photo: './img/nino.jpg', // <-- Cole aqui o caminho local (ex: './fotos/nino.jpg') ou URL da foto
+        age: '29 anos',
+        height: '1,88m',
+        foot: 'Destro',
+        sofascore: '7.12',
+        value: '€ 15 mi (R$ 90 mi)',
+        stats: '103 contribuições defensivas em 14 jogos',
+        profile: 'Liderança nata, excelente tempo de bola no jogo aéreo defensivo e ofensivo, e saída de bola limpa para iniciar a construção sob pressão. Zagueiro de imposição física sem perder agilidade para jogar em linha alta.',
+        highlight: 'Titular absoluto na Rússia e ídolo histórico da conquista da Libertadores de 2023; encaixe imediato e sem necessidade de adaptação ao lado de Thiago Silva.',
+        palette: ['#00613C', '#0B1E15']
+      },
+      {
+        id: 18,
+        sectorId: 'zagueiros',
+        name: 'Marcos Paulo',
+        pos: 'ZAG',
+        club: 'Juventude',
+        nation: 'Brasil',
+        flagCode: 'br',
+        photo: './img/marcos.jpg', // <-- Cole aqui o caminho local (ex: './fotos/marcos_paulo.jpg') ou URL da foto
+        age: '23 anos',
+        height: '1,83m',
+        foot: 'Canhoto',
+        sofascore: '7.12',
+        value: 'R$ 6 a 9 milhões',
+        stats: '207 contribuições defensivas em 32 jogos — 17 clean sheets',
+        profile: 'Zagueiro canhoto moderno, veloz na cobertura lateral, bom passe progressivo pelo corredor esquerdo e leitura antecipada de interceptação.',
+        highlight: 'Eleito para a Seleção da Série B 2026, comandando a melhor defesa do campeonato (apenas 26 gols sofridos na campanha do acesso) e entregando clean sheet em mais da metade das partidas.',
+        palette: ['#8A1538', '#241117']
+      },
+      {
+        id: 19,
+        sectorId: 'zagueiros',
+        name: 'Jacy',
+        pos: 'ZAG',
+        club: 'Coritiba',
+        nation: 'Brasil',
+        flagCode: 'br',
+        photo: './img/jacy.jpg', // <-- Cole aqui o caminho local (ex: './fotos/jacy.jpg') ou URL da foto
+        age: '29 anos',
+        height: '1,92m',
+        foot: 'Destro',
+        sofascore: '6.94',
+        value: '€ 2 mi (R$ 11,5 a 12,5 mi)',
+        stats: '331 contribuições defensivas em 33 jogos',
+        profile: 'Zagueiro de muita imposição física, dominante na bola aérea defensiva e nos duelos dentro da área, além de exercer papel de capitão e voz de comando na linha defensiva.',
+        highlight: 'Pilar da defesa do Coritiba na Série A 2026 com altíssimo volume de rebatidas e bloqueios; pode envolver Joaquín Lavega em composição para abater o custo.',
+        palette: ['#00613C', '#13241B']
+      },
+      {
+        id: 20,
+        sectorId: 'zagueiros',
+        name: 'André Ramalho',
+        pos: 'ZAG',
+        club: 'Corinthians',
+        nation: 'Brasil',
+        flagCode: 'br',
+        photo: './img/andre.jpg', // <-- Cole aqui o caminho local (ex: './fotos/andre_ramalho.jpg') ou URL da foto
+        age: '34 anos',
+        height: '1,82m',
+        foot: 'Destro',
+        sofascore: '7.29',
+        value: 'Fim de contrato (dez/2026)',
+        stats: '83 contribuições defensivas em 13 jogos',
+        profile: 'Zagueiro construtor com bagagem europeia (PSV/Red Bull), especialista em passes longos de ruptura e organização posicional da saída de três.',
+        highlight: 'Manteve a maior nota Sofascore entre os zagueiros da lista quando esteve em campo, embora tenha tido minutagem reduzida na temporada.',
+        palette: ['#8A1538', '#1B0E12']
+      }
+    ];
+
+    // Mapeamento de apoio para encontrar metadados do setor por ID
+    const SECTOR_BY_ID = Object.fromEntries(SECTOR_META.map(s => [s.id, s]));
+
+    // Estado da aplicação
+    let activeSector = 'all';
+    let searchQuery = '';
+    let onlyFavorites = false;
+    let activeModalPlayerId = null;
+
+    // Persistência de Alvos Prioritários no localStorage
+    const STORAGE_KEY = 'flu_scouting_2027_favorites';
+    let favorites = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (Array.isArray(saved)) favorites = new Set(saved);
+    } catch (e) {
+      favorites = new Set();
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites]));
+      } catch (e) {}
+      updateFavCounter();
+    }
+
+    function updateFavCounter() {
+      const badge = document.getElementById('favCountBadge');
+      const btn = document.getElementById('toggleFavoritesBtn');
+      const icon = document.getElementById('favFilterIcon');
+      badge.textContent = favorites.size;
+
+      if (onlyFavorites) {
+        btn.classList.add('bg-flu-garnet', 'text-white', 'border-flu-garnet');
+        btn.classList.remove('bg-white', 'text-flu-ink', 'border-flu-border');
+        badge.classList.add('bg-white/20', 'text-white');
+        badge.classList.remove('bg-flu-ice', 'text-flu-muted');
+        icon.classList.remove('text-flu-garnet');
+        icon.setAttribute('fill', 'currentColor');
+      } else {
+        btn.classList.remove('bg-flu-garnet', 'text-white', 'border-flu-garnet');
+        btn.classList.add('bg-white', 'text-flu-ink', 'border-flu-border');
+        badge.classList.remove('bg-white/20', 'text-white');
+        badge.classList.add('bg-flu-ice', 'text-flu-muted');
+        icon.classList.add('text-flu-garnet');
+        icon.setAttribute('fill', favorites.size > 0 ? 'currentColor' : 'none');
+      }
+    }
+
+    // Renderiza a bandeira como imagem real via flagcdn.com com fallback limpo para sigla ISO
+    function renderFlagHTML(flagCode, nation) {
+      const iso = (flagCode || '').toLowerCase().trim();
+      if (!iso) return '';
+      const upperCode = iso.toUpperCase();
+      return `
+        <span class="inline-flex items-center shrink-0">
+          <img
+            src="https://flagcdn.com/w40/${iso}.png"
+            srcset="https://flagcdn.com/w80/${iso}.png 2x"
+            alt="Bandeira ${nation}"
+            class="flag-img"
+            loading="lazy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span style="display:none;" class="px-1 py-0.2 rounded text-[9px] font-extrabold bg-flu-ice border border-flu-border text-flu-muted leading-tight">${upperCode}</span>
+        </span>
+      `;
+    }
+
+    // Gera avatar SVG vetorial limpo com silhueta estilizada, iniciais e acentos tricolores
+    function buildMonogramSVG(player) {
+      const initials = player.name
+        .replace(/"[^"]*"/g, '')
+        .trim()
+        .split(/\s+/)
+        .map(part => part[0])
+        .slice(0, 2)
+        .join('')
+        .toUpperCase();
+
+      const primary = player.palette[0];
+      const dark = player.palette[1];
+
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bg-${player.id}-${Math.random().toString(36).slice(2, 6)}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F2F5F3"/>
+              <stop offset="100%" stop-color="#E4EAE6"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="#EDF1EE"/>
+          <circle cx="60" cy="60" r="44" fill="none" stroke="${primary}" stroke-opacity="0.14" stroke-width="1.5"/>
+          <line x1="60" y1="8" x2="60" y2="112" stroke="${primary}" stroke-opacity="0.08" stroke-width="1"/>
+          <circle cx="60" cy="43" r="17" fill="${dark}" fill-opacity="0.88"/>
+          <path d="M26 112 C28 84, 42 72, 60 72 C78 72, 92 84, 94 112 Z" fill="${primary}"/>
+          <path d="M49 73 L60 88 L71 73" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M52 73 L60 84 L68 73" fill="none" stroke="#8A1538" stroke-width="1.8" stroke-linejoin="round"/>
+          <text x="60" y="104" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13" letter-spacing="0.06em">${initials}</text>
+        </svg>
+      `;
+    }
+
+    // Renderiza foto real se preenchida em player.photo, com fallback automático (onerror) para o monograma
+    function renderPlayerPortraitHTML(player) {
+      const photoUrl = (player.photo || '').trim();
+      const fallbackSVG = buildMonogramSVG(player);
+
+      if (!photoUrl) {
+        return fallbackSVG;
+      }
+
+      return `
+        <img
+          src="${photoUrl}"
+          alt="Foto de ${player.name}"
+          class="w-full h-full object-cover object-top block"
+          loading="lazy"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <div style="display:none;" class="w-full h-full">
+          ${fallbackSVG}
+        </div>
+      `;
+    }
+
+    // Extrai nota principal curta para o badge da cartinha (ex: "6.89 (Vélez: 7.36)" -> "6.89")
+    function getShortRating(ratingStr) {
+      return ratingStr.split(' ')[0];
+    }
+
+    // Renderiza as seções e cartinhas
+    function renderBoard() {
+      const container = document.getElementById('sectionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const q = searchQuery.trim().toLowerCase();
+
+      let totalVisible = 0;
+      let html = '';
+
+      SECTOR_META.forEach(sector => {
+        if (activeSector !== 'all' && activeSector !== sector.id) return;
+
+        const filteredPlayers = PLAYERS.filter(p => {
+          if (p.sectorId !== sector.id) return false;
+          const matchesFav = !onlyFavorites || favorites.has(p.id);
+          const matchesQuery =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.club.toLowerCase().includes(q) ||
+            p.pos.toLowerCase().includes(q) ||
+            p.nation.toLowerCase().includes(q);
+          return matchesFav && matchesQuery;
+        });
+
+        if (filteredPlayers.length === 0) return;
+        totalVisible += filteredPlayers.length;
+
+        html += `
+          <section aria-labelledby="sec-${sector.id}" class="space-y-4">
+            <!-- Cabeçalho da Seção por Prioridade -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2.5 border-b border-flu-border">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-widest bg-flu-garnet text-white">
+                    ${sector.priority}
+                  </span>
+                  <span class="text-xs font-bold text-flu-green">
+                    ${filteredPlayers.length} ${filteredPlayers.length === 1 ? 'opção' : 'opções'}
+                  </span>
+                </div>
+                <h2 id="sec-${sector.id}" class="text-lg sm:text-xl font-extrabold text-flu-ink tracking-tight">
+                  ${sector.title}
+                </h2>
+              </div>
+              <p class="text-xs sm:text-sm text-flu-muted max-w-xl">
+                ${sector.subtitle}
+              </p>
+            </div>
+
+            <!-- Grid de Cartinhas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+              ${filteredPlayers.map(player => {
+                const isFav = favorites.has(player.id);
+                const shortRating = getShortRating(player.sofascore);
+                const nationShort = player.nation.split('/')[0].trim();
+                return `
+                  <div class="scout-card-wrapper ${isFav ? 'is-priority-target' : ''}" data-player-id="${player.id}">
+                    <article class="scout-card h-full flex flex-col justify-between overflow-hidden" tabindex="0" role="button" aria-label="Ver ficha de ${player.name}">
+                      
+                      <!-- Filete superior da cartinha -->
+                      <div class="h-1 w-full flex">
+                        <div class="w-1/2 bg-flu-green"></div>
+                        <div class="w-1/2 bg-flu-garnet"></div>
+                      </div>
+
+                      <div class="p-4 flex-1 flex flex-col">
+                        <!-- Topo da Cartinha: Posição + Bandeira Real + Nota Sofascore -->
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                          <div class="flex flex-col min-w-0">
+                            <span class="text-xs font-extrabold tracking-wider uppercase text-flu-green leading-none">
+                              ${player.pos}
+                            </span>
+                            <span class="text-[11px] font-semibold text-flu-muted mt-1.5 flex items-center gap-1.5">
+                              ${renderFlagHTML(player.flagCode, player.nation)}
+                              <span class="truncate max-w-[105px]">${nationShort}</span>
+                            </span>
+                          </div>
+
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            ${isFav ? `
+                              <span title="Alvo Prioritário" class="w-6 h-6 rounded-lg bg-flu-garnet/10 text-flu-garnet flex items-center justify-center">
+                                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                                </svg>
+                              </span>
+                            ` : ''}
+                            <div class="px-2 py-1 rounded-lg bg-flu-ice border border-flu-border text-right">
+                              <span class="block text-[9px] font-bold uppercase tracking-wider text-flu-muted leading-none">Sofascore</span>
+                              <span class="text-xs font-extrabold text-flu-ink leading-tight">${shortRating}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Retrato do Jogador (Foto real ou fallback monograma) -->
+                        <div class="w-24 h-24 mx-auto rounded-2xl overflow-hidden border border-flu-border/90 bg-flu-ice shadow-inner mb-3">
+                          ${renderPlayerPortraitHTML(player)}
+                        </div>
+
+                        <!-- Nome do Jogador -->
+                        <div class="text-center mb-3">
+                          <h3 class="text-base font-extrabold text-flu-ink tracking-tight leading-snug line-clamp-1">
+                            ${player.name}
+                          </h3>
+                          <div class="w-10 h-0.5 bg-flu-garnet/40 mx-auto mt-1.5 rounded-full"></div>
+                        </div>
+
+                        <!-- Grid Compacto de 4 Informações Essenciais -->
+                        <div class="grid grid-cols-2 gap-x-3 gap-y-2 pt-2.5 border-t border-flu-border/80 text-xs mt-auto">
+                          <div>
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-flu-muted">Idade</span>
+                            <span class="font-bold text-flu-ink">${player.age}</span>
+                          </div>
+                          <div>
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-flu-muted">Altura</span>
+                            <span class="font-bold text-flu-ink">${player.height}</span>
+                          </div>
+                          <div>
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-flu-muted">Pé</span>
+                            <span class="font-bold text-flu-ink">${player.foot}</span>
+                          </div>
+                          <div>
+                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-flu-muted">Clube</span>
+                            <span class="font-bold text-flu-ink block truncate" title="${player.club}">${player.club}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Rodapé da Cartinha: Valor de Mercado / Situação -->
+                      <div class="px-4 py-2.5 bg-flu-ice border-t border-flu-border flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-flu-greenDark truncate" title="${player.value}">
+                          ${player.value}
+                        </span>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-flu-muted shrink-0 flex items-center gap-0.5">
+                          Ficha
+                          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
+                      </div>
+                    </article>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      container.innerHTML = html;
+
+      if (totalVisible === 0) {
+        container.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+      } else {
+        container.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+      }
+
+      // Bind de clique e teclado nas cartinhas
+      document.querySelectorAll('.scout-card-wrapper').forEach(wrapper => {
+        const id = Number(wrapper.dataset.playerId);
+        wrapper.addEventListener('click', () => openModal(id));
+        wrapper.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(id);
+          }
+        });
+      });
+    }
+
+    // Abre e preenche o modal com os dados completos do jogador
+    function openModal(playerId) {
+      const player = PLAYERS.find(p => p.id === playerId);
+      if (!player) return;
+
+      const sector = SECTOR_BY_ID[player.sectorId];
+      activeModalPlayerId = playerId;
+
+      document.getElementById('modalAvatar').innerHTML = renderPlayerPortraitHTML(player);
+      document.getElementById('modalPriorityTag').textContent = `${sector.priority} • ${sector.title}`;
+      document.getElementById('modalPosBadge').textContent = player.pos;
+      document.getElementById('modalRatingBadge').textContent = `Sofascore: ${player.sofascore}`;
+      document.getElementById('modalPlayerName').textContent = player.name;
+      document.getElementById('modalClubNation').innerHTML = `
+        ${renderFlagHTML(player.flagCode, player.nation)}
+        <span>${player.nation} • ${player.club}</span>
+      `;
+
+      document.getElementById('modalAge').textContent = player.age;
+      document.getElementById('modalHeight').textContent = player.height;
+      document.getElementById('modalFoot').textContent = player.foot;
+      document.getElementById('modalClubShort').textContent = player.club;
+
+      document.getElementById('modalValue').textContent = player.value;
+      document.getElementById('modalStats').textContent = player.stats;
+      document.getElementById('modalProfile').textContent = player.profile;
+      document.getElementById('modalHighlight').textContent = player.highlight;
+
+      updateModalFavButton(playerId);
+
+      const modal = document.getElementById('playerModal');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('playerModal');
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      activeModalPlayerId = null;
+    }
+
+    function updateModalFavButton(playerId) {
+      const isFav = favorites.has(playerId);
+      const btn = document.getElementById('modalFavoriteBtn');
+      const text = document.getElementById('modalFavText');
+      const icon = document.getElementById('modalStarIcon');
+
+      if (isFav) {
+        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-flu-garnet bg-flu-garnet text-white transition-all';
+        text.textContent = 'Alvo Prioritário Salvo';
+        icon.setAttribute('fill', 'currentColor');
+      } else {
+        btn.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-flu-border bg-white text-flu-ink hover:border-flu-garnet transition-all';
+        text.textContent = 'Marcar Alvo Prioritário';
+        icon.setAttribute('fill', 'none');
+      }
+    }
+
+    function navigateModal(direction) {
+      if (activeModalPlayerId === null) return;
+      const idx = PLAYERS.findIndex(p => p.id === activeModalPlayerId);
+      if (idx === -1) return;
+      const nextIdx = (idx + direction + PLAYERS.length) % PLAYERS.length;
+      openModal(PLAYERS[nextIdx].id);
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.sector-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sector-pill').forEach(b => {
+          b.classList.remove('active', 'bg-flu-green', 'text-white', 'shadow-sm');
+          b.classList.add('bg-flu-ice', 'text-flu-muted');
+        });
+        btn.classList.add('active', 'bg-flu-green', 'text-white', 'shadow-sm');
+        btn.classList.remove('bg-flu-ice', 'text-flu-muted');
+
+        activeSector = btn.dataset.sector;
+        renderBoard();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderBoard();
+    });
+
+    document.getElementById('toggleFavoritesBtn').addEventListener('click', () => {
+      onlyFavorites = !onlyFavorites;
+      updateFavCounter();
+      renderBoard();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeSector = 'all';
+      searchQuery = '';
+      onlyFavorites = false;
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('.sector-pill').forEach(b => {
+        const isAll = b.dataset.sector === 'all';
+        b.classList.toggle('active', isAll);
+        b.classList.toggle('bg-flu-green', isAll);
+        b.classList.toggle('text-white', isAll);
+        b.classList.toggle('shadow-sm', isAll);
+        b.classList.toggle('bg-flu-ice', !isAll);
+        b.classList.toggle('text-flu-muted', !isAll);
+      });
+      updateFavCounter();
+      renderBoard();
+    });
+
+    document.getElementById('modalFavoriteBtn').addEventListener('click', () => {
+      if (activeModalPlayerId === null) return;
+      if (favorites.has(activeModalPlayerId)) {
+        favorites.delete(activeModalPlayerId);
+      } else {
+        favorites.add(activeModalPlayerId);
+      }
+      saveFavorites();
+      updateModalFavButton(activeModalPlayerId);
+      renderBoard();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('prevPlayerBtn').addEventListener('click', () => navigateModal(-1));
+    document.getElementById('nextPlayerBtn').addEventListener('click', () => navigateModal(1));
+
+    document.getElementById('playerModal').addEventListener('click', e => {
+      if (e.target.id === 'playerModal') closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (activeModalPlayerId === null) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') navigateModal(-1);
+      if (e.key === 'ArrowRight') navigateModal(1);
+    });
+
+    // Inicialização
+    updateFavCounter();
+    renderBoard();
+  </script>
+</body>
+</html>
